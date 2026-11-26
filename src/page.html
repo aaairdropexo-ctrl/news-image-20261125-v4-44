@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Red Sea on Edge — The World in One Day</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 1024px; }
+  body { font-family: 'DejaVu Serif', serif; background: #f6efdb; color: #1a1a1a; }
+  .page { width: 1024px; height: 1024px; padding: 10px 12px 8px 12px; display: flex; flex-direction: column; overflow: hidden; }
+  .kicker { text-align: center; font-size: 11px; letter-spacing: 4px; font-weight: bold; color: #a31621; height: 13px; line-height: 13px; }
+  .date { text-align: center; font-size: 52px; font-weight: bold; line-height: 56px; height: 58px; color: #111; letter-spacing: -0.5px; white-space: nowrap; }
+  .numbers { display: flex; height: 50px; border-top: 3px solid #1a1a1a; border-bottom: 1px solid #1a1a1a; }
+  .num { flex: 1; text-align: center; padding-top: 4px; border-right: 1px solid #c9bd9c; }
+  .num:last-child { border-right: none; }
+  .num b { display: block; font-size: 21px; line-height: 23px; color: #a31621; }
+  .num span { font-size: 9px; letter-spacing: 1px; font-weight: bold; color: #333; }
+  .topbar { height: 19px; background: #1a1a1a; color: #f6efdb; display: flex; justify-content: space-between; align-items: center; padding: 0 8px; font-size: 11px; font-weight: bold; letter-spacing: 1px; }
+  .regions { height: 14px; font-size: 9px; letter-spacing: 0.5px; text-align: center; color: #444; line-height: 14px; border-bottom: 1px solid #c9bd9c; }
+  .regions b { color: #1a1a1a; }
+  .heroes { display: flex; gap: 8px; height: 180px; margin-top: 4px; }
+  .hero { flex: 1; display: flex; flex-direction: column; }
+  .hero svg { width: 100%; height: 104px; display: block; }
+  .hero h2 { font-size: 17px; line-height: 19px; margin-top: 4px; }
+  .hero p { font-size: 10px; line-height: 12px; margin-top: 2px; }
+  .hero .src { font-size: 8.5px; color: #666; margin-top: 2px; }
+  .tag { font-size: 9px; font-weight: bold; letter-spacing: 1px; color: #a31621; margin-top: 3px; }
+  .cards { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .card { width: 325px; height: 126px; display: flex; flex-direction: column; }
+  .card svg { width: 100%; height: 56px; display: block; }
+  .card h2 { font-size: 14px; line-height: 16px; margin-top: 3px; }
+  .card p { font-size: 10px; line-height: 12px; margin-top: 1px; }
+  .card .src { font-size: 8.5px; color: #666; margin-top: 1px; }
+  .card .tag { margin-top: 2px; }
+  .bottom { display: flex; gap: 10px; height: 178px; margin-top: 4px; border-top: 2px solid #1a1a1a; padding-top: 4px; }
+  .mapbox { width: 300px; flex-shrink: 0; }
+  .mapbox h3, .alsobox h3 { font-size: 11px; letter-spacing: 1px; margin-bottom: 2px; }
+  .mapbox svg { width: 300px; height: 130px; display: block; }
+  .mapbox .note { font-size: 8.5px; color: #555; margin-top: 1px; }
+  .alsobox { flex: 1; }
+  .alsocols { display: flex; gap: 14px; }
+  .alsocol { flex: 1; }
+  .alsocol div { font-size: 10px; line-height: 11.5px; white-space: nowrap; overflow: hidden; }
+  .alsocol div b { color: #a31621; }
+  .alsocol div i { color: #777; font-style: normal; font-size: 8.5px; }
+  .utc { height: 17px; background: #1a1a1a; color: #f6efdb; font-size: 10px; font-weight: bold; letter-spacing: 0.5px; display: flex; align-items: center; justify-content: center; margin-top: 4px; white-space: nowrap; }
+  .utc b { color: #f0c040; }
+  .footer { height: 40px; margin-top: 4px; font-size: 9px; line-height: 10.5px; color: #333; }
+  .footer b { color: #a31621; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="kicker">THE WORLD IN ONE DAY &nbsp;·&nbsp; RED SEA ON EDGE</div>
+  <div class="date">Wednesday 25 November 2026</div>
+  <div class="numbers">
+    <div class="num"><b>&minus;6.2%</b><span>KOSPI CLOSE</span></div>
+    <div class="num"><b>31</b><span>KILLED · CAIRO</span></div>
+    <div class="num"><b>9</b><span>DEAD · BOGOR</span></div>
+    <div class="num"><b>17,000</b><span>TAKA · DHAKA</span></div>
+    <div class="num"><b>1st</b><span>FOREIGNER · TIANGONG</span></div>
+    <div class="num"><b>40%</b><span>TARIFFS · UP TO</span></div>
+    <div class="num"><b>&euro;115bn</b><span>KYIV AID ASK</span></div>
+    <div class="num"><b>+26%</b><span>UK ENERGY CAP</span></div>
+  </div>
+  <div class="topbar"><span>40 STORIES &nbsp;·&nbsp; 10 REGIONS &nbsp;·&nbsp; 19 FIELDS</span><span>ALL FROM WEDNESDAY 25 NOVEMBER 2026</span></div>
+  <div class="regions"><b>EUROPE 11</b> · MIDDLE EAST 6 · AFRICA 6 · EAST ASIA 5 · NORTH AMERICA 3 · SOUTH ASIA 2 · SE ASIA 2 · SOUTH AMERICA 2 · PACIFIC 2 · GLOBAL 1</div>
+  <div class="heroes">
+    <div class="hero">
+      <svg viewBox="0 0 325 126" preserveAspectRatio="none">
+        <defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e86a2c"/><stop offset="0.55" stop-color="#c93b2a"/><stop offset="1" stop-color="#7c1d24"/></linearGradient></defs>
+        <rect width="325" height="126" fill="url(#hsky)"/>
+        <circle cx="250" cy="34" r="20" fill="#ffd9a0" opacity="0.95"/>
+        <circle cx="250" cy="34" r="30" fill="#ffd9a0" opacity="0.25"/>
+        <rect y="78" width="325" height="48" fill="#1e3a5f"/>
+        <rect y="78" width="325" height="4" fill="#f0c040"/>
+        <path d="M0 96 Q 40 88 80 96 T 160 96 T 240 96 T 325 96 L 325 126 L 0 126 Z" fill="#274b73"/>
+        <rect x="18" y="52" width="10" height="50" fill="#f6efdb"/>
+        <rect x="14" y="44" width="18" height="10" fill="#a31621"/>
+        <rect x="18" y="62" width="10" height="6" fill="#a31621"/>
+        <rect x="18" y="76" width="10" height="6" fill="#a31621"/>
+        <rect x="60" y="66" width="70" height="14" fill="#2c2c2c"/>
+        <rect x="66" y="58" width="8" height="10" fill="#2c2c2c"/><rect x="82" y="58" width="8" height="10" fill="#2c2c2c"/><rect x="98" y="58" width="8" height="10" fill="#2c2c2c"/>
+        <path d="M150 80 L 150 34 L 158 34 L 158 80" stroke="#2c2c2c" stroke-width="3"/>
+        <path d="M158 40 L 196 40 L 196 48 L 158 48" stroke="#2c2c2c" stroke-width="3"/>
+        <path d="M196 48 L 196 58" stroke="#2c2c2c" stroke-width="3"/>
+        <rect x="190" y="58" width="14" height="12" fill="#2c2c2c"/>
+        <path d="M220 88 L 240 88 L 236 78 L 224 78 Z" fill="#0f1f33"/>
+        <path d="M232 78 L 232 64" stroke="#0f1f33" stroke-width="2"/>
+        <path d="M40 30 Q 48 24 56 30 M 70 22 Q 78 16 86 22" stroke="#5c1414" stroke-width="2" fill="none"/>
+        <rect x="0" y="0" width="26" height="26" fill="#a31621"/><text x="13" y="19" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle" font-family="DejaVu Serif">1</text>
+      </svg>
+      <div class="tag">LEAD · RED SEA · REPORTED</div>
+      <h2>Coalition Strikes Hodeidah Port</h2>
+      <p>&ge;6 airstrikes after an evacuation warning; Houthis threaten Jeddah and the Red Sea ports; oil +2%.</p>
+      <div class="src">WED 25 NOV · REPORTED</div>
+    </div>
+    <div class="hero">
+      <svg viewBox="0 0 325 126" preserveAspectRatio="none">
+        <defs><linearGradient id="rsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ec7e8"/><stop offset="1" stop-color="#d9ecf7"/></linearGradient></defs>
+        <rect width="325" height="126" fill="url(#rsky)"/>
+        <circle cx="48" cy="26" r="14" fill="#fff3c4"/>
+        <rect x="70" y="88" width="185" height="10" fill="#8a7a5a"/>
+        <rect x="80" y="78" width="165" height="10" fill="#a08c66"/>
+        <rect x="92" y="38" width="141" height="42" fill="#f6efdb"/>
+        <polygon points="84,40 162,8 240,40" fill="#a31621"/>
+        <circle cx="162" cy="24" r="7" fill="#f0c040"/>
+        <rect x="102" y="52" width="12" height="28" fill="#fff"/><rect x="126" y="52" width="12" height="28" fill="#fff"/><rect x="150" y="52" width="12" height="28" fill="#fff"/><rect x="174" y="52" width="12" height="28" fill="#fff"/><rect x="198" y="52" width="12" height="28" fill="#fff"/>
+        <rect x="98" y="48" width="129" height="4" fill="#c9bd9c"/>
+        <rect x="152" y="60" width="20" height="20" fill="#5c4a2a"/>
+        <rect x="262" y="60" width="6" height="38" fill="#5c4a2a"/>
+        <rect x="268" y="60" width="22" height="13" fill="#1e7a46"/>
+        <rect x="268" y="66" width="22" height="3" fill="#f0c040"/>
+        <ellipse cx="40" cy="112" rx="34" ry="8" fill="#5c7a3a"/><ellipse cx="290" cy="114" rx="28" ry="7" fill="#5c7a3a"/>
+        <rect x="0" y="0" width="26" height="26" fill="#a31621"/><text x="13" y="19" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle" font-family="DejaVu Serif">2</text>
+      </svg>
+      <div class="tag">SOUTH AFRICA · COURT · OFFICIAL</div>
+      <h2>Ramaphosa: Court Voids Report</h2>
+      <p>Western Cape High Court voids the Nov 2022 Section 89 report; impeachment falls away.</p>
+      <div class="src">WED 25 NOV · OFFICIAL</div>
+    </div>
+    <div class="hero">
+      <svg viewBox="0 0 325 126" preserveAspectRatio="none">
+        <rect width="325" height="126" fill="#14213d"/>
+        <g stroke="#2a3f66" stroke-width="1"><line x1="0" y1="25" x2="325" y2="25"/><line x1="0" y1="50" x2="325" y2="50"/><line x1="0" y1="75" x2="325" y2="75"/><line x1="0" y1="100" x2="325" y2="100"/></g>
+        <g fill="#3a6ea5"><rect x="30" y="70" width="22" height="40"/><rect x="62" y="58" width="22" height="52"/><rect x="94" y="76" width="22" height="34"/><rect x="126" y="48" width="22" height="62"/><rect x="158" y="66" width="22" height="44"/></g>
+        <polyline points="20,30 70,44 110,36 160,58 210,52 260,78 310,70" fill="none" stroke="#e63946" stroke-width="4"/>
+        <g fill="#e63946"><circle cx="20" cy="30" r="4"/><circle cx="70" cy="44" r="4"/><circle cx="110" cy="36" r="4"/><circle cx="160" cy="58" r="4"/><circle cx="210" cy="52" r="4"/><circle cx="260" cy="78" r="4"/><circle cx="310" cy="70" r="4"/></g>
+        <text x="320" y="22" font-size="20" font-weight="bold" fill="#e63946" text-anchor="end" font-family="DejaVu Serif">&minus;6.2%</text>
+        <text x="20" y="118" font-size="11" fill="#9ec7e8" font-family="DejaVu Serif">KOSPI · SAMSUNG &minus;9.9% · SK HYNIX &minus;11.1%</text>
+        <rect x="0" y="0" width="26" height="26" fill="#a31621"/><text x="13" y="19" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle" font-family="DejaVu Serif">3</text>
+      </svg>
+      <div class="tag">MARKETS · SEOUL · CONFIRMED</div>
+      <h2>Kospi &minus;6.2% to 4,697.51</h2>
+      <p>Samsung &minus;9.9%, SK Hynix &minus;11.1%; Taiex &minus;4.8%, Nikkei &minus;2.8% on AI doubts.</p>
+      <div class="src">WED 25 NOV · CONFIRMED</div>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <svg viewBox="0 0 325 70" preserveAspectRatio="none">
+        <rect width="325" height="70" fill="#0d1b2e"/>
+        <g fill="#fff"><circle cx="20" cy="12" r="1.6"/><circle cx="60" cy="26" r="1.2"/><circle cx="110" cy="10" r="1.6"/><circle cx="160" cy="20" r="1.2"/><circle cx="210" cy="8" r="1.6"/><circle cx="260" cy="22" r="1.2"/><circle cx="300" cy="12" r="1.6"/><circle cx="90" cy="40" r="1.2"/><circle cx="190" cy="38" r="1.2"/><circle cx="280" cy="44" r="1.2"/></g>
+        <path d="M0 58 Q 160 30 325 58 L 325 70 L 0 70 Z" fill="#2a6ea5"/>
+        <path d="M0 62 Q 160 40 325 62 L 325 70 L 0 70 Z" fill="#1e4a73"/>
+        <rect x="140" y="22" width="46" height="10" fill="#c9d4e0"/>
+        <rect x="120" y="24" width="22" height="7" fill="#8fa8bf"/><rect x="184" y="24" width="22" height="7" fill="#8fa8bf"/>
+        <rect x="128" y="14" width="8" height="10" fill="#e8eef4"/><rect x="188" y="14" width="8" height="10" fill="#e8eef4"/>
+        <circle cx="163" cy="27" r="4" fill="#f0c040"/>
+        <path d="M163 12 L 166 18 L 160 18 Z" fill="#ff7a3d"/>
+        <path d="M40 52 L 44 40 L 48 52 Z" fill="#e8eef4"/><rect x="42" y="52" width="4" height="6" fill="#e8eef4"/>
+        <rect x="0" y="0" width="24" height="24" fill="#a31621"/><text x="12" y="18" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle" font-family="DejaVu Serif">4</text>
+      </svg>
+      <div class="tag">SPACE · TIANGONG · OFFICIAL</div>
+      <h2>Shenzhou-24 Docks at Tiangong</h2>
+      <p>Launched 00:18 GMT, docked 03:56 GMT. Ali, 40 — first Pakistani in orbit.</p>
+      <div class="src">WED 25 NOV · OFFICIAL</div>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 325 70" preserveAspectRatio="none">
+        <rect width="325" height="70" fill="#8a6f4d"/>
+        <rect y="52" width="325" height="18" fill="#5c4a2a"/>
+        <rect x="60" y="18" width="150" height="36" fill="#f6efdb" transform="rotate(-3 135 36)"/>
+        <rect x="70" y="26" width="120" height="4" fill="#888"/><rect x="70" y="34" width="120" height="4" fill="#888"/><rect x="70" y="42" width="80" height="4" fill="#888"/>
+        <circle cx="180" cy="36" r="16" fill="none" stroke="#a31621" stroke-width="3"/>
+        <text x="180" y="41" font-size="12" font-weight="bold" fill="#a31621" text-anchor="middle" font-family="DejaVu Serif">40%</text>
+        <rect x="220" y="30" width="60" height="6" fill="#2c2c2c" transform="rotate(20 250 33)"/>
+        <polygon points="280,32 292,28 292,40 280,38" fill="#c9a227" transform="rotate(20 280 34)"/>
+        <rect x="30" y="44" width="26" height="10" fill="#3a2c14"/>
+        <rect x="0" y="0" width="24" height="24" fill="#a31621"/><text x="12" y="18" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle" font-family="DejaVu Serif">5</text>
+      </svg>
+      <div class="tag">TRADE · WASHINGTON · REPORTED</div>
+      <h2>Tariffs: Up to 40% on China</h2>
+      <p>USTR proposal: 14 partners. 35% Vietnam, 15% EU; nothing before 25 Jan.</p>
+      <div class="src">Kilambi Europe · REPORTED</div>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 325 70" preserveAspectRatio="none">
+        <rect width="325" height="70" fill="#d9c9a8"/>
+        <rect x="0" y="48" width="325" height="22" fill="#6b6b6b"/>
+        <rect x="0" y="48" width="325" height="3" fill="#f0c040"/>
+        <rect x="20" y="18" width="26" height="32" fill="#8a7a5a"/><rect x="52" y="10" width="30" height="40" fill="#a08c66"/><rect x="88" y="22" width="22" height="28" fill="#8a7a5a"/>
+        <rect x="150" y="26" width="90" height="16" fill="#c25a1e"/><rect x="150" y="42" width="90" height="8" fill="#8a3d12"/>
+        <circle cx="158" cy="50" r="7" fill="#222"/><circle cx="232" cy="50" r="7" fill="#222"/>
+        <rect x="240" y="30" width="34" height="12" fill="#e8e0cc"/>
+        <path d="M262 30 L 262 18 L 272 18 L 272 30" fill="#555"/>
+        <path d="M120 30 Q 128 12 136 22 Q 142 6 150 18" fill="#e63946" opacity="0.9"/>
+        <path d="M126 26 Q 132 14 140 24" fill="#f0a020" opacity="0.9"/>
+        <rect x="0" y="0" width="24" height="24" fill="#a31621"/><text x="12" y="18" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle" font-family="DejaVu Serif">6</text>
+      </svg>
+      <div class="tag">EGYPT · CAIRO · OFFICIAL</div>
+      <h2>Cairo Tanker Fire: 31 Killed</h2>
+      <p>31 killed, 21 injured, the Health Ministry says.</p>
+      <div class="src">Egyptian Health Ministry · OFFICIAL</div>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 325 70" preserveAspectRatio="none">
+        <defs><linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8d0e8"/><stop offset="1" stop-color="#e8f2f8"/></linearGradient></defs>
+        <rect width="325" height="70" fill="url(#bsky)"/>
+        <polygon points="0,70 90,18 180,70" fill="#4a7a3a"/><polygon points="120,70 220,8 325,70" fill="#5c8a44"/>
+        <polygon points="0,70 60,34 120,70" fill="#3a6a30"/>
+        <path d="M90 18 L 90 10" stroke="#fff" stroke-width="2"/>
+        <rect x="140" y="44" width="46" height="26" fill="#3a2c14"/>
+        <path d="M140 44 L 163 30 L 186 44 Z" fill="#2c2110"/>
+        <rect x="158" y="50" width="10" height="20" fill="#0f0f0f"/>
+        <circle cx="290" cy="16" r="10" fill="#fff3c4"/>
+        <rect x="0" y="0" width="24" height="24" fill="#a31621"/><text x="12" y="18" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle" font-family="DejaVu Serif">7</text>
+      </svg>
+      <div class="tag">INDONESIA · WEST JAVA · REPORTED</div>
+      <h2>Bogor Mine: 9 Dead, 17 Trapped</h2>
+      <p>Gold-mine shaft ~100m deep at Pongkor, West Java.</p>
+      <div class="src">WED 25 NOV · REPORTED</div>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 325 70" preserveAspectRatio="none">
+        <rect width="325" height="70" fill="#6b4a2a"/>
+        <rect y="54" width="325" height="16" fill="#4a3018"/>
+        <rect x="110" y="40" width="105" height="14" fill="#8a6a3a"/>
+        <rect x="120" y="30" width="85" height="10" fill="#a08a55"/>
+        <path d="M150 30 L 150 18" stroke="#c9a227" stroke-width="3"/>
+        <circle cx="150" cy="14" r="6" fill="#c9a227"/>
+        <path d="M128 30 L 128 20 M 172 30 L 172 20" stroke="#c9a227" stroke-width="2"/>
+        <rect x="60" y="34" width="10" height="20" fill="#f0e0b0"/><rect x="74" y="30" width="10" height="24" fill="#e0c890"/><rect x="88" y="36" width="10" height="18" fill="#f0e0b0"/>
+        <rect x="230" y="34" width="10" height="20" fill="#e0c890"/><rect x="244" y="30" width="10" height="24" fill="#f0e0b0"/><rect x="258" y="36" width="10" height="18" fill="#e0c890"/>
+        <path d="M155 44 L 205 44 L 200 52 L 160 52 Z" fill="#7a5a20"/>
+        <rect x="200" y="40" width="26" height="4" fill="#5c4a2a" transform="rotate(24 213 42)"/>
+        <circle cx="228" cy="36" r="6" fill="#5c4a2a"/>
+        <rect x="0" y="0" width="24" height="24" fill="#a31621"/><text x="12" y="18" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle" font-family="DejaVu Serif">8</text>
+      </svg>
+      <div class="tag">ISRAEL · COURT · REPORTED</div>
+      <h2>Jerusalem: Judges Urge Rethink</h2>
+      <p>Drop Case 4000, reconsider Case 2000, deal on Case 1000. No dismissal.</p>
+      <div class="src">WED 25 NOV · REPORTED</div>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 325 70" preserveAspectRatio="none">
+        <rect width="325" height="70" fill="#1a1a2e"/>
+        <g fill="#fff" opacity="0.7"><circle cx="30" cy="14" r="1.4"/><circle cx="90" cy="10" r="1.4"/><circle cx="150" cy="18" r="1.4"/><circle cx="220" cy="10" r="1.4"/><circle cx="290" cy="16" r="1.4"/></g>
+        <polygon points="120,8 128,26 112,26" fill="#f0c040"/>
+        <polygon points="124,26 140,56 108,56" fill="#f0a020" opacity="0.8"/>
+        <path d="M40 70 L 40 30 L 46 30 L 46 70 M 34 34 L 52 34" stroke="#8a8a8a" stroke-width="2"/>
+        <path d="M90 70 L 90 38 L 96 38 L 96 70 M 84 42 L 102 42" stroke="#8a8a8a" stroke-width="2"/>
+        <rect x="0" y="56" width="325" height="14" fill="#0f0f1a"/>
+        <g fill="#f0c040"><rect x="170" y="46" width="10" height="10"/><rect x="190" y="40" width="10" height="16"/><rect x="210" y="48" width="10" height="8"/><rect x="230" y="42" width="10" height="14"/></g>
+        <g fill="#3a3a5a"><rect x="250" y="44" width="12" height="12"/><rect x="270" y="38" width="12" height="18"/><rect x="292" y="46" width="12" height="10"/></g>
+        <rect x="0" y="0" width="24" height="24" fill="#a31621"/><text x="12" y="18" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle" font-family="DejaVu Serif">9</text>
+      </svg>
+      <div class="tag">UKRAINE · WAR · REPORTED</div>
+      <h2>Ukraine: Strikes Kill &ge;5</h2>
+      <p>Power out in 5 regions; Zaporizhzhia NPP on diesel after 17th grid loss.</p>
+      <div class="src">WED 25 NOV · REPORTED</div>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 325 70" preserveAspectRatio="none">
+        <rect width="325" height="70" fill="#232a3a"/>
+        <circle cx="280" cy="16" r="11" fill="#e8e4d0"/>
+        <circle cx="276" cy="13" r="3" fill="#c9c4ae"/><circle cx="284" cy="19" r="2" fill="#c9c4ae"/>
+        <g fill="#141a26"><rect x="16" y="26" width="30" height="44"/><rect x="52" y="16" width="26" height="54"/><rect x="84" y="30" width="34" height="40"/><rect x="124" y="20" width="28" height="50"/><rect x="158" y="32" width="30" height="38"/></g>
+        <g fill="#f0c040"><rect x="22" y="32" width="5" height="6"/><rect x="58" y="22" width="5" height="6"/><rect x="90" y="36" width="5" height="6"/><rect x="130" y="26" width="5" height="6"/><rect x="164" y="38" width="5" height="6"/></g>
+        <rect x="200" y="48" width="110" height="22" fill="#1a2233"/>
+        <rect x="0" y="0" width="24" height="24" fill="#a31621"/><text x="12" y="18" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle" font-family="DejaVu Serif">10</text>
+      </svg>
+      <div class="tag">GAZA · SHATI · REPORTED</div>
+      <h2>Gaza Shati Strike: 4 Killed</h2>
+      <p>Abu al-Awf, wife and two daughters killed in the strike.</p>
+      <div class="src">DailyFoxNews · REPORTED</div>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 325 70" preserveAspectRatio="none">
+        <rect width="325" height="70" fill="#e8dcc0"/>
+        <rect x="30" y="26" width="120" height="30" fill="#b0503a"/>
+        <polygon points="30,26 90,8 150,26" fill="#8a3a28"/>
+        <rect x="40" y="38" width="12" height="8" fill="#f0c040"/><rect x="60" y="38" width="12" height="8" fill="#f0c040"/><rect x="80" y="38" width="12" height="8" fill="#f0c040"/><rect x="100" y="38" width="12" height="8" fill="#f0c040"/>
+        <rect x="155" y="16" width="10" height="40" fill="#7a7a7a"/>
+        <path d="M150 16 Q 175 6 200 16 L 200 20 Q 175 12 150 20 Z" fill="#999"/>
+        <g fill="#2e7a4a"><rect x="180" y="44" width="30" height="12"/><rect x="216" y="44" width="30" height="12"/><rect x="252" y="44" width="30" height="12"/></g>
+        <text x="195" y="53" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle" font-family="DejaVu Serif">17,000</text>
+        <text x="231" y="53" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle" font-family="DejaVu Serif">17,000</text>
+        <text x="267" y="53" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle" font-family="DejaVu Serif">17,000</text>
+        <rect x="0" y="0" width="24" height="24" fill="#a31621"/><text x="12" y="18" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle" font-family="DejaVu Serif">11</text>
+      </svg>
+      <div class="tag">BANGLADESH · LABOUR · OFFICIAL</div>
+      <h2>Dhaka Wage Rises 36% to 17,000</h2>
+      <p>12,500 &rarr; 17,000 taka; board vote 4&ndash;2; effective 1 Dec.</p>
+      <div class="src">BWorldOnline · OFFICIAL</div>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 325 70" preserveAspectRatio="none">
+        <defs><linearGradient id="ssky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ec8e8"/><stop offset="1" stop-color="#d9f0f8"/></linearGradient></defs>
+        <rect width="325" height="70" fill="url(#ssky)"/>
+        <path d="M0 56 Q 160 44 325 56 L 325 70 L 0 70 Z" fill="#2a6ea5"/>
+        <path d="M0 60 Q 160 50 325 60 L 325 70 L 0 70 Z" fill="#1e4a73"/>
+        <rect x="120" y="16" width="34" height="22" fill="#1e5aa8"/><rect x="120" y="16" width="34" height="11" fill="#1e5aa8"/>
+        <g fill="#fff"><circle cx="128" cy="22" r="1.6"/><circle cx="136" cy="26" r="1.6"/><circle cx="130" cy="31" r="1.6"/><circle cx="144" cy="22" r="1.6"/></g>
+        <rect x="160" y="16" width="34" height="22" fill="#1e7a46"/><rect x="160" y="27" width="34" height="11" fill="#f0c040"/>
+        <path d="M168 20 L 172 24 L 180 24 L 174 29 L 176 34 L 168 31 L 160 34 L 162 29 L 156 24 L 164 24 Z" fill="#fff"/>
+        <rect x="110" y="40" width="90" height="12" fill="#f6efdb"/>
+        <rect x="118" y="43" width="74" height="2" fill="#888"/><rect x="118" y="47" width="50" height="2" fill="#888"/>
+        <path d="M250 40 Q 258 24 266 40 Q 274 24 282 40" stroke="#2e7a4a" stroke-width="3" fill="none"/>
+        <rect x="0" y="0" width="24" height="24" fill="#a31621"/><text x="12" y="18" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle" font-family="DejaVu Serif">12</text>
+      </svg>
+      <div class="tag">PACIFIC · TREATY · OFFICIAL</div>
+      <h2>Solomon Treaty Signed</h2>
+      <p>Treaty signed in Canberra; Australia primary partner, no foreign bases.</p>
+      <div class="src">theasialive · OFFICIAL</div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="mapbox">
+      <h3>THE DAY ON THE MAP — 12 SCENES PINNED</h3>
+      <svg viewBox="0 0 300 150" preserveAspectRatio="none">
+        <rect width="300" height="150" fill="#dcebf2"/>
+        <g fill="#d9c9a0" stroke="#b09a6a" stroke-width="1">
+          <polygon points="12,22 88,14 96,52 44,70 14,50"/>
+          <polygon points="66,76 102,74 96,116 74,126 62,100"/>
+          <polygon points="140,20 176,14 182,38 150,46 138,32"/>
+          <polygon points="140,52 182,50 188,94 156,106 138,82"/>
+          <polygon points="182,14 282,14 288,58 232,70 186,44"/>
+          <polygon points="248,100 288,100 286,122 250,122"/>
+        </g>
+        <g fill="#a31621"><circle cx="168" cy="64" r="2.5"/><circle cx="158" cy="57" r="2.5"/><circle cx="163" cy="58" r="2.5"/><circle cx="160" cy="60" r="2.5"/><circle cx="262" cy="32" r="2.5"/><circle cx="250" cy="45" r="2.5"/><circle cx="45" cy="35" r="2.5"/><circle cx="238" cy="92" r="2.5"/><circle cx="168" cy="30" r="2.5"/><circle cx="228" cy="58" r="2.5"/><circle cx="278" cy="112" r="2.5"/><circle cx="158" cy="100" r="2.5"/></g>
+        <g stroke="#a31621" stroke-width="1"><line x1="168" y1="64" x2="188" y2="90"/><line x1="158" y1="57" x2="136" y2="88"/><line x1="163" y1="58" x2="202" y2="84"/><line x1="160" y1="60" x2="124" y2="100"/><line x1="262" y1="32" x2="274" y2="22"/><line x1="250" y1="45" x2="236" y2="60"/></g>
+        <g font-size="10" font-weight="bold" fill="#fff" text-anchor="middle" font-family="DejaVu Serif">
+          <circle cx="188" cy="90" r="8" fill="#a31621"/><text x="188" y="94">1</text>
+          <circle cx="136" cy="88" r="8" fill="#a31621"/><text x="136" y="92">6</text>
+          <circle cx="202" cy="84" r="8" fill="#a31621"/><text x="202" y="88">8</text>
+          <circle cx="124" cy="100" r="8" fill="#a31621"/><text x="124" y="104">10</text>
+          <circle cx="274" cy="22" r="8" fill="#a31621"/><text x="274" y="26">3</text>
+          <circle cx="236" cy="60" r="8" fill="#a31621"/><text x="236" y="64">4</text>
+          <circle cx="45" cy="35" r="8" fill="#a31621"/><text x="45" y="39">5</text>
+          <circle cx="238" cy="92" r="8" fill="#a31621"/><text x="238" y="96">7</text>
+          <circle cx="168" cy="30" r="8" fill="#a31621"/><text x="168" y="34">9</text>
+          <circle cx="228" cy="58" r="8" fill="#a31621"/><text x="228" y="62">11</text>
+          <circle cx="278" cy="112" r="8" fill="#a31621"/><text x="278" y="116">12</text>
+          <circle cx="150" cy="112" r="8" fill="#a31621"/><text x="150" y="116">2</text>
+        </g>
+      </svg>
+      <div class="note">Pins match the 12 scenes above; colours show region.</div>
+    </div>
+    <div class="alsobox">
+      <h3>IN BRIEF — 28 MORE</h3>
+      <div class="alsocols">
+        <div class="alsocol">
+          <div><b>13</b> KYIV — Seeks &euro;115bn aid for 2027.</div>
+          <div><b>14</b> HORMUZ — Iran: two tankers hit mines. <i>(Bota.news)</i></div>
+          <div><b>15</b> SUDAN — RSF drones kill 19 in Ed Damazin. <i>(DailyFoxNews)</i></div>
+          <div><b>16</b> HUAWEI — Guilty on 10 of 12 counts. <i>(BWorldOnline)</i></div>
+          <div><b>17</b> VENEZUELA — Shell announces $400m deal. <i>(Breitbart)</i></div>
+          <div><b>18</b> EU — &euro;50bn quantum + &euro;50bn tech fund. <i>(8to5.eu)</i></div>
+          <div><b>19</b> EU — &euro;570m fines on fragrance makers. <i>(legiblenews)</i></div>
+          <div><b>20</b> EU — Cage-ban ruling for farm animals. <i>(8to5.eu)</i></div>
+          <div><b>21</b> GREECE — General strike. <i>(legiblenews)</i></div>
+          <div><b>22</b> POUNDLAND — Administration; 12,000 jobs at risk. <i>(Kilambi)</i></div>
+          <div><b>23</b> POLAND — No-fly zone declared. <i>(Kilambi)</i></div>
+          <div><b>24</b> SAVASLEYKA — Ukraine strikes Russian airbase. <i>(8to5.eu)</i></div>
+          <div><b>25</b> PUIGDEMONT — Returns. <i>(Kilambi)</i></div>
+          <div><b>26</b> CHILE — Cuba tribunal. <i>(Breitbart)</i></div>
+        </div>
+        <div class="alsocol">
+          <div><b>27</b> KIM — Orders wider nuclear deployment. <i>(KCNA)</i></div>
+          <div><b>28</b> N. KOREA — Expels Swiss diplomat. <i>(euronews)</i></div>
+          <div><b>29</b> GOLDEN DRAGON — China–Cambodia exercise. <i>(legiblenews)</i></div>
+          <div><b>30</b> HAFTAR — Meets Erdo&#287;an. <i>(BarazaBrief)</i></div>
+          <div><b>31</b> NIGER — Saudi kidnapped, first reported 25 Nov. <i>(Reuters)</i></div>
+          <div><b>32</b> MISSISSIPPI — Cessna crash, 6 dead. <i>(CNN)</i></div>
+          <div><b>33</b> IOWA — Lead-azide detonation. <i>(legiblenews)</i></div>
+          <div><b>34</b> AMNESTY — Gaza report. <i>(Amnesty)</i></div>
+          <div><b>35</b> DR CONGO — Mining suspended after Bakoko dispute. <i>(moe.space)</i></div>
+          <div><b>36</b> &#304;MAMO&#286;LU — Top court upholds ruling. <i>(Bota.news)</i></div>
+          <div><b>37</b> SYDNEY — Ex-policeman guilty of double murder.</div>
+          <div><b>38</b> BAGHDAD — Iraq takes Kurdish oilfields. <i>(Reuters)</i></div>
+          <div><b>39</b> WASHINGTON — FCC clears SpaceX Starmind.</div>
+          <div><b>40</b> INDIA — Sooryavanshi 200 off 52 balls. <i>(timesreading)</i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="utc"><b>THE DAY IN UTC&nbsp;&nbsp;</b> 00:18 SHENZHOU-24 LIFTS OFF &nbsp;·&nbsp; 03:56 DOCKS TIANGONG &nbsp;·&nbsp; 05:30 TAIEX &minus;4.8% &nbsp;·&nbsp; 06:30 KOSPI &minus;6.2% &nbsp;·&nbsp; 10:00 LONDON TUBE STRIKE</div>
+  <div class="footer">
+    <b>DATE CHECK</b> — Every story above happened or was first reported on Wednesday 25 November 2026. Left out: Hodeidah strike on Riyadh&rsquo;s tower (Tue 24) · Miss Universe in San Juan (Tue 24) · Nvidia&rsquo;s 31.5% surge (Mon 23).<br>
+    <b>HOW SURE</b> — OFFICIAL: confirmed by officials · CONFIRMED: multiple reports · REPORTED: single report · CLAIM: unverified claim. Pins 1&ndash;12 match the 12 scenes; briefs 13&ndash;40 continue the count.<br>
+    Sources: Kilambi · 8to5.eu · BWorldOnline · legiblenews · Breitbart · Bota.news · DailyFoxNews · euronews · BarazaBrief · Reuters · CNN · Amnesty · moe.space · theasialive · KCNA · Egyptian Health Ministry · timesreading
+  </div>
+</div>
+</body>
+</html>
